@@ -3,6 +3,12 @@ import app from "./app.js";
 import { connectDatabase }
   from "./config/database.js";
 
+// Secret yoksa sunucu açılmasın (yedek değer yok)
+if (!process.env.JWT_SECRET) {
+  console.error("JWT_SECRET tanımlı değil");
+  process.exit(1);
+}
+
 const PORT = process.env.PORT || 3000;
 try {
   await connectDatabase();
