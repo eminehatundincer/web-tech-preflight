@@ -195,3 +195,16 @@ nav a[aria-current="page"] { background: #fff; color: var(--renk-ana); padding: 
     content: attr(data-baslik) ": ";
     font-weight: 700; }
 }
+
+/* Oturum: menüde kullanıcı adı ve Çıkış düğmesi (sağda) */
+nav .oturum { margin-left: auto; display: flex; align-items: center; gap: var(--bosluk-s); color: #fff; }
+nav .kullanici-adi { font-weight: bold; }
+nav .cikis { background: transparent; color: #fff; border: 2px solid #fff; border-radius: var(--kose); padding: 0 .5rem; font-weight: bold; cursor: pointer; }
+nav .cikis:hover { background: #fff; color: var(--renk-ana); }
+
+/* İstek sürerken kilitli düğme */
+button:disabled { opacity: .6; cursor: not-allowed; }
+
+/* Sahibi olunmayan satır */
+.baskasina-ait { color: #555; font-size: .9rem; }
+.hata-kutusu { margin-block: var(--bosluk-m); }
