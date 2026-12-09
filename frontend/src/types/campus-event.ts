@@ -1,7 +1,9 @@
 export type Category = "Seminer" | "Atölye" | "Söyleşi" | "Yarışma";
 
+// API'den gelen etkinlik: _id ve owner backend'den, tarih GG-AA-YYYY
 export interface CampusEvent {
-  id: string;
+  _id: string;
+  owner: string;
   title: string;
   category: Category;
   capacity: number;
@@ -12,7 +14,10 @@ export interface CampusEvent {
   image?: string;
 }
 
-// Form verisi: CampusEvent gibi ama id yok; input hep metin verir
+// API'ye gönderilen gövde: _id ve owner yok (sahibi backend belirler)
+export type EventBody = Omit<CampusEvent, "_id" | "owner" | "image">;
+
+// Form verisi: input hep metin verir, tarih YYYY-AA-GG
 export interface EventFormData {
   title: string;
   category: Category | "";
