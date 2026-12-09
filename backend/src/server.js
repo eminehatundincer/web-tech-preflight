@@ -9,6 +9,12 @@ if (!process.env.JWT_SECRET) {
   process.exit(1);
 }
 
+// CORS adresi yoksa cors her siteye izin verir; sunucu açılmasın
+if (!process.env.CORS_ORIGIN) {
+  console.error("CORS_ORIGIN tanımlı değil");
+  process.exit(1);
+}
+
 const PORT = process.env.PORT || 3000;
 try {
   await connectDatabase();

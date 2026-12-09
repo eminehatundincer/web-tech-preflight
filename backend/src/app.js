@@ -4,7 +4,8 @@ import eventRoutes from "./routes/event-routes.js";
 import authRoutes from "./routes/auth-routes.js";
 
 const app = express();
-app.use(cors());
+// Yalnızca kendi frontend adresimize izin ver
+app.use(cors({ origin: process.env.CORS_ORIGIN }));
 app.use(express.json()); // body → req.body
 
 // Sunucu ayakta mı? (route'lardan önce)

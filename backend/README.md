@@ -23,6 +23,7 @@ npm run dev
 | `MONGODB_URI` | MongoDB Atlas bağlantı adresi (Atlas › Connect › Drivers; sonuna veritabanı adı `/kampus`) | `mongodb+srv://<kullanici>:<sifre>@<cluster>.mongodb.net/kampus` |
 | `JWT_SECRET` | Token'ları imzalayan gizli anahtar; uzun ve rastgele olmalı, yoksa sunucu açılmaz | `node -e "console.log(require('crypto').randomBytes(64).toString('hex'))"` ile üret |
 | `JWT_EXPIRES_IN` | Token'ın geçerlilik süresi | `1h` |
+| `CORS_ORIGIN` | İsteklerine izin verilen tek frontend adresi; sonunda `/` olmaz, yoksa sunucu açılmaz | `http://localhost:5173` |
 
 ## REST sözleşmesi
 
