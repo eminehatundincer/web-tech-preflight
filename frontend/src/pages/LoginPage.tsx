@@ -1,26 +1,46 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import type { FormEvent } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import { useAuth } from "../context/AuthContext";
+import { getErrorMessage, getStatus } from "../api/client";
 
-// Bu sprintte sadece sayfa: bilgiler hiçbir yere gönderilmez
+// Alan kontrolleri vizedeki gibi; geçerse API'ye giriş isteği gider
 function LoginPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [errors, setErrors] = useState<{ email?: string; password?: string }>({});
-  const [sent, setSent] = useState(false);
+  const [formError, setFormError] = useState("");
+  const [submitting, setSubmitting] = useState(false);
+  const locked = useRef(false); // anında kilit: hızlı ikinci tıklama da geçmesin
+  const { login } = useAuth();
+  const navigate = useNavigate();
 
-  function handleSubmit(e: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (locked.current) return; // çift gönderim yok
     const found: { email?: string; password?: string } = {};
     if (!email.includes("@")) found.email = "Geçerli bir e-posta girin.";
     if (password.length < 6) found.password = "Şifre en az 6 karakter olmalı.";
     setErrors(found);
-    setSent(Object.keys(found).length === 0);
+    if (Object.keys(found).length > 0) return;
+
+    locked.current = true;
+    setSubmitting(true); // düğme kilitlenir
+    setFormError("");
+    try {
+      await login(email, password);
+      navigate("/admin");
+    } catch (err) {
+      // 401: hangisinin yanlış olduğu söylenmez
+      setFormError(getStatus(err) === 401 ? "E-posta ya da şifre hatalı." : getErrorMessage(err));
+      locked.current = false;
+      setSubmitting(false);
+    }
   }
 
   return (
     <>
-      {sent && <p className="mesaj mesaj-basari">Gerçek giriş Sprint 10'da.</p>}
+      {formError && <p className="hata-kutusu" role="alert">{formError}</p>}
 
       <form className="form" noValidate onSubmit={handleSubmit}>
         <p>
@@ -40,7 +60,7 @@ function LoginPage() {
         </p>
 
         <p>
-          <button type="submit">Giriş yap</button>
+          <button type="submit" disabled={submitting}>{submitting ? "Giriş yapılıyor…" : "Giriş yap"}</button>
         </p>
       </form>
 
